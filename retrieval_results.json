@@ -1,0 +1,115 @@
+{
+  "results": [
+    {
+      "index": 1,
+      "query": "What is this document about?",
+      "status_code": 200,
+      "elapsed_ms": 291.31760000018403,
+      "success": true,
+      "response": {
+        "message": "Query received. Answer will be sent shortly."
+      },
+      "error": null
+    },
+    {
+      "index": 2,
+      "query": "Summarize the key points.",
+      "status_code": 200,
+      "elapsed_ms": 2.626499997859355,
+      "success": true,
+      "response": {
+        "message": "Query received. Answer will be sent shortly."
+      },
+      "error": null
+    },
+    {
+      "index": 3,
+      "query": "What are the main topics covered?",
+      "status_code": 200,
+      "elapsed_ms": 3.628200000093784,
+      "success": true,
+      "response": {
+        "message": "Query received. Answer will be sent shortly."
+      },
+      "error": null
+    },
+    {
+      "index": 4,
+      "query": "What conclusions are drawn?",
+      "status_code": 200,
+      "elapsed_ms": 4.551100002572639,
+      "success": true,
+      "response": {
+        "message": "Query received. Answer will be sent shortly."
+      },
+      "error": null
+    },
+    {
+      "index": 5,
+      "query": "Are there any important dates or numbers mentioned?",
+      "status_code": 200,
+      "elapsed_ms": 3.3039000009011943,
+      "success": true,
+      "response": {
+        "message": "Query received. Answer will be sent shortly."
+      },
+      "error": null
+    },
+    {
+      "index": 6,
+      "query": "What problem does this document address?",
+      "status_code": 200,
+      "elapsed_ms": 3.25900000098045,
+      "success": true,
+      "response": {
+        "message": "Query received. Answer will be sent shortly."
+      },
+      "error": null
+    },
+    {
+      "index": 7,
+      "query": "Who is the intended audience?",
+      "status_code": 200,
+      "elapsed_ms": 3.6860000000160653,
+      "success": true,
+      "response": {
+        "message": "Query received. Answer will be sent shortly."
+      },
+      "error": null
+    },
+    {
+      "index": 8,
+      "query": "What recommendations are made?",
+      "status_code": 200,
+      "elapsed_ms": 4.581599998346064,
+      "success": true,
+      "response": {
+        "message": "Query received. Answer will be sent shortly."
+      },
+      "error": null
+    },
+    {
+      "index": 9,
+      "query": "What is the document's main argument?",
+      "status_code": 200,
+      "elapsed_ms": 3.4338000004936475,
+      "success": true,
+      "response": {
+        "message": "Query received. Answer will be sent shortly."
+      },
+      "error": null
+    },
+    {
+      "index": 10,
+      "query": "List the most important facts from the document.",
+      "status_code": 200,
+      "elapsed_ms": 4.322400000091875,
+      "success": true,
+      "response": {
+        "message": "Query received. Answer will be sent shortly."
+      },
+      "error": null
+    }
+  ],
+  "wall_time_s": 0.33439029999863124
+}

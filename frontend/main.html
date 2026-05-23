@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+  <title>InterviewAgent Dashboard</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+</head>
+
+<body class="bg-slate-950 text-white min-h-screen overflow-x-hidden">
+
+  <!-- Background Blur -->
+  <div class="absolute top-0 left-0 w-96 h-96 bg-violet-600 rounded-full blur-3xl opacity-20"></div>
+  <div class="absolute bottom-0 right-0 w-96 h-96 bg-blue-600 rounded-full blur-3xl opacity-20"></div>
+
+  <!-- Navbar -->
+  <nav class="relative z-10 flex items-center justify-between px-10 py-6 border-b border-white/10 backdrop-blur-xl">
+
+    <div>
+      <h1 class="text-3xl font-bold bg-gradient-to-r from-violet-400 to-blue-400 bg-clip-text text-transparent">
+        InterviewAgent
+      </h1>
+      <p class="text-slate-400 text-sm mt-1">
+        AI Interview Workspace
+      </p>
+    </div>
+
+    <div class="flex items-center gap-4">
+
+      <div class="bg-white/5 border border-white/10 px-4 py-2 rounded-xl">
+        <p class="text-sm text-slate-300">
+          User ID
+        </p>
+
+        <p
+          id="userIdText"
+          class="text-xs text-violet-400 mt-1 break-all"
+        >
+          Loading...
+        </p>
+      </div>
+
+    </div>
+
+  </nav>
+
+  <!-- Main Layout -->
+  <main class="relative z-10 p-10 grid grid-cols-1 lg:grid-cols-3 gap-8">
+
+    <!-- Left Panel -->
+    <section class="lg:col-span-2 space-y-8">
+
+      <!-- Welcome -->
+      <div class="bg-white/5 border border-white/10 rounded-3xl p-8 backdrop-blur-xl">
+
+        <h2 class="text-4xl font-bold mb-3">
+          🚀 Welcome Back
+        </h2>
+
+        <p class="text-slate-400 leading-relaxed">
+          Upload resumes, test your AI interview pipelines,
+          monitor backend flows, and experiment with
+          your distributed AI architecture.
+        </p>
+
+      </div>
+
+      <!-- PDF Upload -->
+      <div class="bg-white/5 border border-white/10 rounded-3xl p-8 backdrop-blur-xl">
+
+        <div class="flex items-center justify-between mb-6">
+
+          <div>
+            <h3 class="text-2xl font-semibold">
+              📄 Upload Resume PDF
+            </h3>
+
+            <p class="text-slate-400 text-sm mt-1">
+              Upload PDF resumes for RAG processing
+            </p>
+          </div>
+
+        </div>
+
+        <!-- Upload Area -->
+        <div
+          class="border-2 border-dashed border-violet-500/40 rounded-2xl p-10 text-center hover:border-violet-400 transition"
+        >
+
+          <input
+            type="file"
+            id="pdfInput"
+            accept=".pdf"
+            class="hidden"
+          />
+
+          <button
+            onclick="document.getElementById('pdfInput').click()"
+            class="bg-gradient-to-r from-violet-600 to-blue-600 px-6 py-3 rounded-xl font-semibold hover:scale-105 transition"
+          >
+            Select PDF File
+          </button>
+
+          <p
+            id="selectedFile"
+            class="mt-4 text-slate-400 text-sm"
+          >
+            No file selected
+          </p>
+
+        </div>
+
+        <!-- Upload Button -->
+        <button
+          onclick="uploadPDF()"
+          class="mt-6 w-full bg-white text-slate-900 font-bold py-4 rounded-2xl hover:bg-slate-200 transition"
+        >
+          Upload Resume
+        </button>
+
+        <!-- Status -->
+        <div
+          id="uploadStatus"
+          class="hidden mt-6 rounded-2xl p-4 text-sm"
+        ></div>
+
+      </div>
+
+      <!-- System Activity -->
+      <div class="bg-white/5 border border-white/10 rounded-3xl p-8 backdrop-blur-xl">
+
+        <h3 class="text-2xl font-semibold mb-6">
+          ⚡ System Activity
+        </h3>
+
+        <div class="space-y-4">
+
+          <div class="bg-slate-900/60 rounded-2xl p-4 border border-white/5">
+            <p class="text-green-400 font-semibold">
+              Queue Workers Active
+            </p>
+
+            <p class="text-slate-400 text-sm mt-1">
+              Redis workers are processing AI tasks
+            </p>
+          </div>
+
+          <div class="bg-slate-900/60 rounded-2xl p-4 border border-white/5">
+            <p class="text-blue-400 font-semibold">
+              Local LLM Connected
+            </p>
+
+            <p class="text-slate-400 text-sm mt-1">
+              TinyLlama inference pipeline online
+            </p>
+          </div>
+
+          <div class="bg-slate-900/60 rounded-2xl p-4 border border-white/5">
+            <p class="text-violet-400 font-semibold">
+              Vector Search Ready
+            </p>
+
+            <p class="text-slate-400 text-sm mt-1">
+              Hybrid RAG indexing operational
+            </p>
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- Right Panel -->
+    <section class="space-y-8">
+
+      <!-- User Card -->
+      <div class="bg-white/5 border border-white/10 rounded-3xl p-8 backdrop-blur-xl">
+
+        <h3 class="text-2xl font-semibold mb-6">
+          👤 Session Info
+        </h3>
+
+        <div class="space-y-4">
+
+          <div>
+            <p class="text-slate-400 text-sm">
+              Stored User ID
+            </p>
+
+            <p
+              id="storedUserId"
+              class="text-violet-400 break-all mt-1"
+            >
+              Loading...
+            </p>
+          </div>
+
+          <div>
+            <p class="text-slate-400 text-sm">
+              Session ID
+            </p>
+
+            <p
+              id="storedSessionId"
+              class="text-blue-400 break-all mt-1"
+            >
+              Loading...
+            </p>
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- Quick Actions -->
+      <div class="bg-white/5 border border-white/10 rounded-3xl p-8 backdrop-blur-xl">
+
+        <h3 class="text-2xl font-semibold mb-6">
+          ⚙️ Quick Actions
+        </h3>
+
+        <div class="space-y-4">
+
+          <button
+          onclick="startInterviewSession()"
+            class="w-full bg-violet-600 hover:bg-violet-500 transition py-4 rounded-2xl font-semibold"
+          >
+            Start Interview Session
+          </button>
+
+          <button
+            class="w-full bg-blue-600 hover:bg-blue-500 transition py-4 rounded-2xl font-semibold"
+          >
+            Test RAG Pipeline
+          </button>
+
+          <button
+            class="w-full bg-slate-800 hover:bg-slate-700 transition py-4 rounded-2xl font-semibold"
+          >
+            Queue Load Test
+          </button>
+
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <script>
+
+    // Load stored IDs
+
+    const userId = localStorage.getItem("user_id");
+    const sessionId = localStorage.getItem("session_id");
+
+    document.getElementById("userIdText").innerText =
+      userId || "No User";
+
+    document.getElementById("storedUserId").innerText =
+      userId || "No User";
+
+    document.getElementById("storedSessionId").innerText =
+      sessionId || "No Session";
+
+
+    // File Selection
+
+    const pdfInput = document.getElementById("pdfInput");
+
+    pdfInput.addEventListener("change", () => {
+
+      const file = pdfInput.files[0];
+
+      if(file){
+        document.getElementById("selectedFile").innerText =
+          `Selected: ${file.name}`;
+      }
+
+    });
+
+
+    // Upload Function
+
+    async function uploadPDF(){
+
+      const file = pdfInput.files[0];
+
+      const statusBox =
+        document.getElementById("uploadStatus");
+
+      if(!file){
+
+        statusBox.classList.remove("hidden");
+
+        statusBox.className =
+          "mt-6 rounded-2xl p-4 bg-red-500/10 border border-red-500/30 text-red-300";
+
+        statusBox.innerText =
+          "❌ Please select a PDF file first.";
+
+        return;
+      }
+
+      try{
+
+        statusBox.classList.remove("hidden");
+
+        statusBox.className =
+          "mt-6 rounded-2xl p-4 bg-blue-500/10 border border-blue-500/30 text-blue-300";
+
+        statusBox.innerText =
+          "⏳ Uploading PDF...";
+
+
+        const formData = new FormData();
+
+        formData.append("file", file);
+
+        formData.append("user_id", userId);
+
+
+        // CHANGE ENDPOINT LATER
+        const response = await axios.post(
+          "http://localhost:8000/api/uploadpdf",
+          formData,
+          {
+            headers:{
+              "Content-Type":"multipart/form-data"
+            }
+          }
+        );
+
+        console.log(response.data);
+
+        statusBox.className =
+          "mt-6 rounded-2xl p-4 bg-green-500/10 border border-green-500/30 text-green-300";
+
+        statusBox.innerText =
+          "✅ PDF uploaded successfully.";
+
+      }catch(error){
+
+        console.error(error);
+
+        statusBox.className =
+          "mt-6 rounded-2xl p-4 bg-red-500/10 border border-red-500/30 text-red-300";
+
+        statusBox.innerText =
+          "❌ Failed to upload PDF.";
+
+      }
+
+    }
+    async function startInterviewSession(){
+
+  try{
+
+    const response = await axios.post(
+      "http://localhost:8000/api/interview/start",
+      {
+        user_id: userId,
+        session_id: sessionId
+      }
+    );
+
+    console.log(response.data);
+
+    if(
+      response.data.user_active &&
+      response.data.can_start_session
+    ){
+
+      console.log("Starting websocket connection...");
+
+      const socket = new WebSocket(
+        `ws://127.0.0.1:8000/api/interview/ws/test-session-101`
+      );
+
+      socket.onopen = () => {
+
+        console.log("✅ WebSocket Connected");
+
+        socket.send(JSON.stringify({
+          type: "start_interview",
+          message: "Interview started"
+        }));
+
+      };
+
+      socket.onmessage = (event) => {
+
+        console.log("📩 Message From AI:", event.data);
+
+      };
+
+      socket.onclose = () => {
+
+        console.log("❌ WebSocket Closed");
+
+      };
+
+      socket.onerror = (error) => {
+
+        console.error("WebSocket Error:", error);
+
+      };
+
+    }
+
+  }catch(error){
+
+    console.error(error);
+
+  }
+
+}
+  </script>
+
+</body>
+</html>
